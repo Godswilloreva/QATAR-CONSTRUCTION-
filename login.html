@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | QATAR CONSTRUCTION Global Portal</title>
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & RESET (MATCHING INDEX.HTML THEME)
+           ========================================================================== */
+        :root {
+            --maroon-dark: #4A0D1D;
+            --maroon-primary: #8A1538;
+            --maroon-light: #A9234B;
+            --gold-accent: #C5A059;
+            --gold-hover: #D4B26E;
+            --bg-light: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --text-dark: #1E242B;
+            --text-muted: #5C6672;
+            --border-color: #CBD5E1;
+            --error-red: #DC2626;
+            --error-bg: #FEF2F2;
+            --verified-green: #0F9D58;
+            --shadow-lg: 0 20px 45px rgba(25, 8, 13, 0.25);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, rgba(25, 8, 13, 0.93), rgba(74, 13, 29, 0.88)),
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--text-dark);
+        }
+
+        /* ==========================================================================
+           TOP HEADER
+           ========================================================================== */
+        header {
+            background-color: rgba(255, 255, 255, 0.97);
+            border-bottom: 3px solid var(--maroon-primary);
+            padding: 1rem 2rem;
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            font-weight: 900;
+            font-size: 1.25rem;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--maroon-dark);
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-accent);
+            font-weight: 700;
+            display: block;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--maroon-primary);
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--maroon-dark);
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           LOGIN CARD CONTAINER
+           ========================================================================== */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 1.25rem;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border-top: 5px solid var(--gold-accent);
+        }
+
+        .login-header {
+            background: var(--maroon-dark);
+            color: #FFFFFF;
+            padding: 2rem 2rem 1.75rem;
+            text-align: center;
+        }
+
+        .security-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(197, 160, 89, 0.2);
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-hover);
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+
+        .login-header h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .login-header p {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+
+        .error-alert {
+            display: none;
+            background-color: var(--error-bg);
+            border: 1px solid #FCA5A5;
+            border-left: 4px solid var(--error-red);
+            color: var(--error-red);
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.35rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--maroon-primary);
+            box-shadow: 0 0 0 3px rgba(138, 21, 56, 0.12);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .toggle-password:hover {
+            color: var(--maroon-primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-dark));
+            color: #FFFFFF;
+            border: none;
+            padding: 0.95rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 18px rgba(138, 21, 56, 0.28);
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(74, 13, 29, 0.35);
+        }
+
+        .login-footer-note {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #E2E8F0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           30-SECOND ROTATING VERIFICATION POP-UP MODAL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 5, 9, 0.85);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .verify-modal {
+            background: var(--bg-white);
+            width: 100%;
+            max-width: 430px;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            border-top: 5px solid var(--gold-accent);
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Rotating Outer & Inner Ring Spinner */
+        .spinner-container {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spinner-ring-outer {
+            position: absolute;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 5px solid #F1F5F9;
+            border-top-color: var(--maroon-primary);
+            border-right-color: var(--gold-accent);
+            animation: spinClockwise 1.2s linear infinite;
+        }
+
+        .spinner-ring-inner {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-bottom-color: var(--maroon-dark);
+            border-left-color: var(--gold-accent);
+            animation: spinCounterClockwise 1.8s linear infinite;
+        }
+
+        .countdown-badge {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--maroon-dark);
+            z-index: 2;
+        }
+
+        @keyframes spinClockwise {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinCounterClockwise {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .verify-modal h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--maroon-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .verify-status-text {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            min-height: 42px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 0.85rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--maroon-primary), var(--gold-accent));
+            border-radius: 50px;
+            transition: width 0.25s linear;
+        }
+
+        .verify-meta {
+            font-size: 0.8rem;
+            color: #64748B;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         HEADER
+         ====================================================================== -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">QC</div>
+                <div class="brand-text">
+                    <h1>QATAR CONSTRUCTION</h1>
+                    <span>Doha Global Tender Authority</span>
+                </div>
+            </a>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         MAIN LOGIN FORM
+         ====================================================================== -->
+    <main>
+        <div class="login-wrapper">
+            <div class="login-header">
+                <div class="security-tag">Doha Encrypted Gateway</div>
+                <h2>Voter & Stakeholder Login</h2>
+                <p>Sign in to verify your credentials and vote for licensed construction companies</p>
+            </div>
+
+            <div class="login-body">
+                <div class="error-alert" id="errorAlert"></div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="email">Registered Gmail Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="form-control" 
+                            placeholder="Enter your Gmail address" 
+                            required
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Portal Password</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-control" 
+                                placeholder="Enter your password" 
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="toggle-password" id="togglePwd">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="loginBtn">
+                        Login & Verify Credentials
+                    </button>
+                </form>
+
+                <div class="login-footer-note">
+                    Protected under QATAR CONSTRUCTION Election Integrity Protocol.<br>
+                    All login sessions undergo 30-second Doha registry verification.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         30-SECOND ROTATING VERIFICATION POP-UP MODAL
+         ====================================================================== -->
+    <div class="modal-overlay" id="verificationModal">
+        <div class="verify-modal">
+            <div class="spinner-container">
+                <div class="spinner-ring-outer" id="outerRing"></div>
+                <div class="spinner-ring-inner" id="innerRing"></div>
+                <span class="countdown-badge" id="countdownText">30s</span>
+            </div>
+
+            <h3 id="modalTitle">Verifying Credentials...</h3>
+            <p class="verify-status-text" id="statusMessage">
+                Connecting to QATAR CONSTRUCTION Doha Security Server to authenticate Gmail and password...
+            </p>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="verify-meta" id="verifyMeta">
+                Please wait while verification completes (30 seconds)
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         JAVASCRIPT: 30-SECOND ROTATING VERIFICATION & REDIRECT LOGIC
+         ====================================================================== -->
+    <script>
+        const VALID_EMAIL = "brianhongsi@gmail.com";
+        const VALID_PASSWORD = "Brian@corp";
+        const VERIFICATION_SECONDS = 30;
+
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const togglePwdBtn = document.getElementById("togglePwd");
+        const errorAlert = document.getElementById("errorAlert");
+
+        const verificationModal = document.getElementById("verificationModal");
+        const countdownText = document.getElementById("countdownText");
+        const modalTitle = document.getElementById("modalTitle");
+        const statusMessage = document.getElementById("statusMessage");
+        const progressBar = document.getElementById("progressBar");
+        const verifyMeta = document.getElementById("verifyMeta");
+        const outerRing = document.getElementById("outerRing");
+        const innerRing = document.getElementById("innerRing");
+
+        let verificationTimer = null;
+
+        // Toggle password visibility
+        togglePwdBtn.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePwdBtn.textContent = isPassword ? "Hide" : "Show";
+        });
+
+        // Handle Login Form Submission
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            errorAlert.style.display = "none";
+
+            const enteredEmail = emailInput.value.trim();
+            const enteredPassword = passwordInput.value;
+
+            if (!enteredEmail || !enteredPassword) {
+                showError("Please enter both your Gmail address and password.");
+                return;
+            }
+
+            startVerificationModal(enteredEmail, enteredPassword);
+        });
+
+        function showError(message) {
+            errorAlert.textContent = message;
+            errorAlert.style.display = "block";
+        }
+
+        function startVerificationModal(enteredEmail, enteredPassword) {
+            // Reset modal UI
+            let remaining = VERIFICATION_SECONDS;
+            countdownText.textContent = remaining + "s";
+            countdownText.style.color = "#4A0D1D";
+            modalTitle.textContent = "Verifying Credentials...";
+            modalTitle.style.color = "#4A0D1D";
+            statusMessage.textContent = "Connecting to QATAR CONSTRUCTION Doha Security Server to authenticate Gmail and password...";
+            verifyMeta.textContent = "Please do not close or refresh this window...";
+            progressBar.style.width = "0%";
+            progressBar.style.background = "linear-gradient(90deg, #8A1538, #C5A059)";
+            outerRing.style.animationPlayState = "running";
+            innerRing.style.animationPlayState = "running";
+
+            verificationModal.classList.add("active");
+
+            clearInterval(verificationTimer);
+
+            verificationTimer = setInterval(() => {
+                remaining--;
+                const elapsed = VERIFICATION_SECONDS - remaining;
+                const percent = Math.min((elapsed / VERIFICATION_SECONDS) * 100, 100);
+
+                countdownText.textContent = Math.max(remaining, 0) + "s";
+                progressBar.style.width = percent + "%";
+
+                // Dynamic verification stage messages during the 30-second rotation
+                if (remaining === 23) {
+                    statusMessage.textContent = "Checking Gmail address against authorized voter registry...";
+                } else if (remaining === 15) {
+                    statusMessage.textContent = "Validating encrypted security password hash...";
+                } else if (remaining === 7) {
+                    statusMessage.textContent = "Synchronizing Doha contractor voting session token...";
+                }
+
+                // When 30 seconds finish
+                if (remaining <= 0) {
+                    clearInterval(verificationTimer);
+                    completeVerification(enteredEmail, enteredPassword);
+                }
+            }, 1000);
+        }
+
+        function completeVerification(enteredEmail, enteredPassword) {
+            const isEmailValid = enteredEmail.toLowerCase() === VALID_EMAIL.toLowerCase();
+            const isPasswordValid = enteredPassword === VALID_PASSWORD;
+
+            if (isEmailValid && isPasswordValid) {
+                // Save authenticated session
+                sessionStorage.setItem("qc_authenticated_user", VALID_EMAIL);
+
+                countdownText.textContent = "✓";
+                countdownText.style.color = "#0F9D58";
+                modalTitle.textContent = "Verification Successful!";
+                modalTitle.style.color = "#0F9D58";
+                statusMessage.textContent = "Credentials confirmed. Redirecting to the listed companies dashboard...";
+                verifyMeta.textContent = "Opening voters.company.html...";
+                progressBar.style.background = "#0F9D58";
+
+                setTimeout(() => {
+                    window.location.href = "voters.company.html";
+                }, 1200);
+            } else {
+                // Close modal and display error message
+                verificationModal.classList.remove("active");
+                showError("Verification Failed: Invalid Gmail address or password. Please check your credentials and try again.");
+            }
+        }
+    </script>
+</body>
+</html>

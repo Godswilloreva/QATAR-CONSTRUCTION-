@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listed Companies & Voting | QATAR CONSTRUCTION</title>
+    <style>
+        :root {
+            --maroon-dark: #4A0D1D;
+            --maroon-primary: #8A1538;
+            --gold-accent: #C5A059;
+            --gold-hover: #D4B26E;
+            --bg-light: #F4F6F9;
+            --bg-white: #FFFFFF;
+            --text-dark: #1E242B;
+            --text-muted: #5C6672;
+            --border-color: #E2E8F0;
+            --verified-green: #0F9D58;
+            --verified-bg: #E6F4EA;
+            --whatsapp-dark: #1DA851;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 26px rgba(25, 8, 13, 0.14);
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            top: 0 !important;
+        }
+
+        /* Hide Google Translate top banner bar if injected */
+        .goog-te-banner-frame.skiptranslate,
+        .skiptranslate > iframe.goog-te-banner-frame {
+            display: none !important;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            border-bottom: 3px solid var(--maroon-primary);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0.8rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--maroon-primary), var(--maroon-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            font-weight: 900;
+            font-size: 1.15rem;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--maroon-dark);
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            color: var(--gold-accent);
+            font-weight: 700;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .selector-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .selector-box label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--maroon-dark);
+            white-space: nowrap;
+        }
+
+        .selector-box select {
+            border: none;
+            background: transparent;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            outline: none;
+            cursor: pointer;
+            max-width: 195px;
+        }
+
+        #google_translate_element {
+            display: none;
+        }
+
+        .voter-badge {
+            background: #FFF9EB;
+            border: 1px solid #F3E5C0;
+            color: var(--maroon-dark);
+            padding: 0.42rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .btn-signout {
+            background: var(--maroon-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.48rem 1rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-signout:hover {
+            background: var(--maroon-dark);
+        }
+
+        /* Hero Banner */
+        .page-banner {
+            background: linear-gradient(135deg, var(--maroon-dark), #27060F);
+            color: #FFFFFF;
+            padding: 2.4rem 2rem;
+            border-bottom: 4px solid var(--gold-accent);
+        }
+
+        .banner-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .banner-inner h2 {
+            font-size: 1.95rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .banner-inner p {
+            color: #CBD5E1;
+            max-width: 680px;
+            font-size: 0.95rem;
+        }
+
+        .summary-boxes {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .summary-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 10px;
+            padding: 0.9rem 1.3rem;
+            min-width: 170px;
+        }
+
+        .summary-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--gold-accent);
+        }
+
+        .summary-box span {
+            font-size: 0.78rem;
+            color: #E2E8F0;
+        }
+
+        .summary-box small {
+            display: block;
+            font-size: 0.72rem;
+            color: #94A3B8;
+            margin-top: 0.2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1360px;
+            margin: 2rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        /* Voting Fee & 7-Day Refund Instruction Box */
+        .voting-instruction-card {
+            background: linear-gradient(to right, #FFF9EB, #FFFFFF);
+            border: 1px solid #F3E5C0;
+            border-left: 6px solid var(--gold-accent);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .voting-instruction-card h3 {
+            color: var(--maroon-dark);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .instruction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .inst-item {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .inst-item strong {
+            display: block;
+            color: var(--maroon-primary);
+            font-size: 0.92rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .inst-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Filter & Search Bar */
+        .toolbar {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--maroon-primary);
+            color: #FFFFFF;
+            border-color: var(--maroon-primary);
+        }
+
+        .search-input {
+            padding: 0.55rem 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.88rem;
+            width: 270px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--maroon-primary);
+        }
+
+        /* Companies Grid */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .company-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .company-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .company-card.top-leader {
+            border: 2px solid var(--gold-accent);
+            box-shadow: 0 12px 30px rgba(197, 160, 89, 0.22);
+        }
+
+        .owner-banner {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: #1E242B;
+        }
+
+        .owner-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .rank-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(25, 8, 13, 0.92);
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .country-pill {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--maroon-dark);
+            padding: 0.22rem 0.65rem;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .owner-tag-bar {
+            background: #1B060C;
+            color: #F8FAFC;
+            padding: 0.55rem 1.25rem;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .owner-tag-bar strong {
+            color: var(--gold-accent);
+        }
+
+        .card-body {
+            padding: 1.35rem 1.45rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .badges {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.7rem;
+        }
+
+        .badge-verified {
+            background: var(--verified-bg);
+            color: var(--verified-green);
+            border: 1px solid rgba(15, 157, 88, 0.25);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .badge-license {
+            background: #F1F5F9;
+            color: #334155;
+            border: 1px solid #CBD5E1;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .company-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .project-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--maroon-primary);
+            margin-bottom: 0.65rem;
+        }
+
+        .company-summary {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .financial-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            background: #FFF9EB;
+            border: 1px solid #F3E5C0;
+            border-radius: 8px;
+            padding: 0.65rem 0.8rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .fin-col span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .fin-col strong {
+            font-size: 0.92rem;
+            color: var(--maroon-dark);
+        }
+
+        .vote-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .vote-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.84rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .vote-row strong {
+            color: var(--maroon-dark);
+            font-size: 0.98rem;
+        }
+
+        .vote-row span {
+            color: var(--verified-green);
+            font-weight: 700;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 7px;
+            background: #E2E8F0;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--maroon-primary), var(--gold-accent));
+            border-radius: 50px;
+        }
+
+        .btn-whatsapp-vote {
+            width: 100%;
+            background: var(--whatsapp-dark);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(29, 168, 81, 0.25);
+        }
+
+        .btn-whatsapp-vote:hover {
+            background: #15803D;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1024px) {
+            .companies-grid, .instruction-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .companies-grid, .instruction-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">QC</div>
+                <div class="brand-text">
+                    <h1>QATAR CONSTRUCTION</h1>
+                    <span>Listed Companies & Voting</span>
+                </div>
+            </a>
+
+            <div class="nav-right">
+                <!-- Country & Language Selector (Full Country Languages + Google Translate Engine) -->
+                <div class="selector-box">
+                    <label for="countryLangSelect">🌍 Country / Language:</label>
+                    <select id="countryLangSelect" aria-label="Select country or language">
+                        <option value="en">🇺🇸 United States / United Kingdom (English)</option>
+                        <option value="qa">🇶🇦 Qatar (العربية - Arabic)</option>
+                        <option value="kw">🇰🇼 Kuwait (العربية - Arabic)</option>
+                        <option value="sa">🇸🇦 Saudi Arabia (العربية - Arabic)</option>
+                        <option value="ae">🇦🇪 United Arab Emirates (العربية - Arabic)</option>
+                        <option value="eg">🇪🇬 Egypt (العربية - Arabic)</option>
+                        <option value="fr">🇫🇷 France (Français)</option>
+                        <option value="de">🇩🇪 Germany (Deutsch)</option>
+                        <option value="es">🇪🇸 Spain (Español)</option>
+                        <option value="mx">🇲🇽 Mexico (Español - México)</option>
+                        <option value="co">🇨🇴 Colombia (Español - Colombia)</option>
+                        <option value="ec">🇪🇨 Ecuador (Español - Ecuador)</option>
+                        <option value="pe">🇵🇪 Peru (Español - Perú)</option>
+                        <option value="ar">🇦🇷 Argentina (Español)</option>
+                        <option value="cl">🇨🇱 Chile (Español)</option>
+                        <option value="br">🇧🇷 Brazil (Português)</option>
+                        <option value="pt">🇵🇹 Portugal (Português)</option>
+                        <option value="it">🇮🇹 Italy (Italiano)</option>
+                        <option value="nl">🇳🇱 Netherlands (Nederlands)</option>
+                        <option value="be">🇧🇪 Belgium (Français / Nederlands)</option>
+                        <option value="ch">🇨🇭 Switzerland (Deutsch / Français / Italiano)</option>
+                        <option value="at">🇦🇹 Austria (Deutsch)</option>
+                        <option value="se">🇸🇪 Sweden (Svenska)</option>
+                        <option value="no">🇳🇴 Norway (Norsk)</option>
+                        <option value="dk">🇩🇰 Denmark (Dansk)</option>
+                        <option value="fi">🇫🇮 Finland (Suomi)</option>
+                        <option value="pl">🇵🇱 Poland (Polski)</option>
+                        <option value="ro">🇷🇴 Romania (Română)</option>
+                        <option value="gr">🇬🇷 Greece (Ελληνικά)</option>
+                        <option value="tr">🇹🇷 Turkey (Türkçe)</option>
+                        <option value="ru">🇷🇺 Russia (Русский)</option>
+                        <option value="ua">🇺🇦 Ukraine (Українська)</option>
+                        <option value="cn">🇨🇳 China (简体中文)</option>
+                        <option value="hk">🇭🇰 Hong Kong (繁體中文 / English)</option>
+                        <option value="tw">🇹🇼 Taiwan (繁體中文)</option>
+                        <option value="jp">🇯🇵 Japan (日本語)</option>
+                        <option value="kr">🇰🇷 South Korea (한국어)</option>
+                        <option value="in">🇮🇳 India (हिन्दी / English)</option>
+                        <option value="pk">🇵🇰 Pakistan (اردو)</option>
+                        <option value="id">🇮🇩 Indonesia (Bahasa Indonesia)</option>
+                        <option value="my">🇲🇾 Malaysia (Bahasa Melayu)</option>
+                        <option value="ph">🇵🇭 Philippines (Filipino / English)</option>
+                        <option value="th">🇹🇭 Thailand (ไทย)</option>
+                        <option value="vn">🇻🇳 Vietnam (Tiếng Việt)</option>
+                        <option value="il">🇮🇱 Israel (עברית)</option>
+                        <option value="ir">🇮🇷 Iran (فارسی)</option>
+                        <option value="ca">🇨🇦 Canada (English / Français)</option>
+                        <option value="au">🇦🇺 Australia (English)</option>
+                        <option value="nz">🇳🇿 New Zealand (English)</option>
+                    </select>
+                </div>
+
+                <!-- 10 Requested Currencies Selector -->
+                <div class="selector-box">
+                    <label for="currencySelect">💱 Currency:</label>
+                    <select id="currencySelect" aria-label="Select currency">
+                        <option value="USD" selected>USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="KUWAIT">KUWAIT (KWD)</option>
+                        <option value="QAR">QAR (QR)</option>
+                        <option value="BRL">BRL (R$)</option>
+                        <option value="ECU">ECU ($)</option>
+                        <option value="COP">COP ($)</option>
+                        <option value="MXN">MXN ($)</option>
+                        <option value="PER">PER (S/)</option>
+                        <option value="GBP">GBP (£)</option>
+                    </select>
+                </div>
+
+                <div id="google_translate_element"></div>
+
+                <span class="voter-badge" id="voterDisplay">Voter: brianhongsi@gmail.com</span>
+                <button class="btn-signout" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="banner-inner">
+            <div>
+                <h2>15 Verified Building Contractors & Owners</h2>
+                <p>
+                    Each verified company below shows its owner, license ID, total project valuation in millions of dollars, and live vote count. Votes automatically add +2 per company every 30 seconds and stay saved in your browser.
+                </p>
+            </div>
+
+            <div class="summary-boxes">
+                <div class="summary-box">
+                    <strong id="companyCount">15</strong>
+                    <span>Verified Companies</span>
+                    <small>Active Doha Registry</small>
+                </div>
+                <div class="summary-box">
+                    <strong id="totalVotesDisplay">0</strong>
+                    <span>Total Votes Recorded</span>
+                    <small id="nextTickLabel">Next +2/company tick in 30s</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="voting-instruction-card">
+            <h3>📋 Official Voting Fee & 7-Day Full Refund Policy</h3>
+            <p style="font-size: 0.92rem; color: #334155;">
+                Each vote carries a transparent verification fee shown in your selected currency on each company card and is completed via our Verified WhatsApp Desk.
+            </p>
+            <div class="instruction-grid">
+                <div class="inst-item">
+                    <strong>1. Each Vote Has a Listed Price</strong>
+                    <p>Review the <strong>Vote Price</strong> listed on your selected company card before casting your official vote.</p>
+                </div>
+                <div class="inst-item">
+                    <strong>2. Complete on Verified WhatsApp</strong>
+                    <p>Click <strong>Vote Now</strong> to open our Verified WhatsApp Desk (<strong>+447548691408</strong>) with your chosen company details.</p>
+                </div>
+                <div class="inst-item">
+                    <strong>3. Refunded Back Within 7 Days</strong>
+                    <p><strong>Whatever amount you paid for the company you voted for will be refunded back to you in the next 7 days.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="filter-btns">
+                <button class="filter-btn active" data-region="all">All 15 Companies</button>
+                <button class="filter-btn" data-region="Asia">Asia</button>
+                <button class="filter-btn" data-region="Middle East">Middle East</button>
+                <button class="filter-btn" data-region="Europe">Europe</button>
+                <button class="filter-btn" data-region="Americas">Americas</button>
+            </div>
+            <input type="text" id="searchBox" class="search-input" placeholder="Search company, owner, country, or license...">
+        </div>
+
+        <div class="companies-grid" id="companiesGrid"></div>
+    </main>
+
+    <!-- Google Translate Widget Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,ar,fr,de,es,pt,it,nl,sv,no,da,fi,pl,ro,el,tr,ru,uk,zh-CN,zh-TW,ja,ko,hi,ur,id,ms,tl,th,vi,iw,fa',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        const WHATSAPP_NUMBER = "447548691408";
+        const INTERVAL_MS = 30000; // 30 seconds
+        const VOTES_PER_TICK = 2;  // +2 votes per company every 30 seconds
+
+        // Exchange rates relative to 1 USD (EUR rate synced to 0.9195 per USD)
+        const CURRENCY_CONFIG = {
+            USD:    { label: "USD", symbol: "$",    rate: 1.0 },
+            EUR:    { label: "EUR", symbol: "€",    rate: 0.9195 },
+            KUWAIT: { label: "KUWAIT (KWD)", symbol: "KWD ", rate: 0.307 },
+            QAR:    { label: "QAR", symbol: "QR ",  rate: 3.64 },
+            BRL:    { label: "BRL", symbol: "R$",   rate: 5.45 },
+            ECU:    { label: "ECU (USD)", symbol: "$", rate: 1.0 },
+            COP:    { label: "COP", symbol: "COL$", rate: 4180 },
+            MXN:    { label: "MXN", symbol: "MX$",  rate: 18.4 },
+            PER:    { label: "PER (PEN)", symbol: "S/", rate: 3.75 },
+            GBP:    { label: "GBP", symbol: "£",    rate: 0.79 }
+        };
+
+        const activeVoter = sessionStorage.getItem("qc_authenticated_user") || "brianhongsi@gmail.com";
+        document.getElementById("voterDisplay").textContent = "Voter: " + activeVoter;
+
+        document.getElementById("signOutBtn").addEventListener("click", () => {
+            sessionStorage.removeItem("qc_authenticated_user");
+            window.location.href = "login.html";
+        });
+
+        const OWNER_PORTRAITS = {
+            asian: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQYngc_Ql36Gx7GE4FBWNl8KXgzEAx1sAczMD-Ti9xcNm7zJFfR9yhEz-_s4KWp5StAiiL7J0Z-OSrKKdA",
+            middleEast: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcS1gvsWNNVfLH3iiUS4uYjYaUam9zqLfGZGtkFtbwRPyxzJRA6jFZRala24XpEOipEQ8pFp-lQ2Vq9MlOI",
+            european: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTC8iFPPsx3dgqkaSNvZ90osji6Cn8lLr0T-kBNuOlSh6X6JPnebNsgWVu29BqlAjWIvyBoP5LG-hlKERA",
+            femaleExec: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRFeHarutzF2MoIX223LRSuMNds-x_nkQEs8OBHRRXOrr7MSeWSGhI0wbcUrF1IA1V79Zg9mrL8VVmBRIQ"
+        };
+
+        // Base values stored in USD millions and USD vote price
+        const initialCompanies = [
+            {
+                id: "c01",
+                name: "Brian Hong Corp",
+                owner: "Brian Hong",
+                country: "Hong Kong",
+                region: "Asia",
+                license: "LIC-QCR-990001",
+                project: "Doha Sovereign Financial & Mega-Tower District",
+                worthMillionsUSD: 980,
+                votePriceUSD: 500,
+                votes: 4250890,
+                ownerImage: OWNER_PORTRAITS.asian,
+                summary: "Leading international building corporation with the highest vote total and largest multi-million-dollar project worth."
+            },
+            {
+                id: "c02",
+                name: "Al-Binaa Global Engineering Ltd.",
+                owner: "Tariq Al-Mansoori",
+                country: "Qatar",
+                region: "Middle East",
+                license: "LIC-QCR-884120",
+                project: "Lusail Marina Twin Towers",
+                worthMillionsUSD: 740,
+                votePriceUSD: 400,
+                votes: 2842910,
+                ownerImage: OWNER_PORTRAITS.middleEast,
+                summary: "Doha-verified structural builder specializing in high-rise commercial towers and heavy steel framing."
+            },
+            {
+                id: "c03",
+                name: "EuroArab Infrastructure Group",
+                owner: "Faisal Al-Harbi",
+                country: "Saudi Arabia",
+                region: "Middle East",
+                license: "LIC-QCR-773109",
+                project: "Riyadh-Doha Transit Terminal",
+                worthMillionsUSD: 690,
+                votePriceUSD: 350,
+                votes: 2515400,
+                ownerImage: OWNER_PORTRAITS.middleEast,
+                summary: "Verified mega-project contractor experienced in transit terminals, structural concrete, and public hubs."
+            },
+            {
+                id: "c04",
+                name: "Britannia Civil & MegaStructures",
+                owner: "Arthur Pendelton",
+                country: "United Kingdom",
+                region: "Europe",
+                license: "LIC-QCR-659044",
+                project: "Thames Docklands Innovation Hub",
+                worthMillionsUSD: 610,
+                votePriceUSD: 320,
+                votes: 2120050,
+                ownerImage: OWNER_PORTRAITS.european,
+                summary: "Licensed UK building contractor delivering commercial campuses, housing blocks, and urban developments."
+            },
+            {
+                id: "c05",
+                name: "HanRiver Precision Builders Inc.",
+                owner: "Min-Jae Park",
+                country: "South Korea",
+                region: "Asia",
+                license: "LIC-QCR-551908",
+                project: "Incheon Smart Convention Center",
+                worthMillionsUSD: 560,
+                votePriceUSD: 300,
+                votes: 1885400,
+                ownerImage: OWNER_PORTRAITS.asian,
+                summary: "Verified contractor specializing in high-rise towers, convention centers, and modern structural builds."
+            },
+            {
+                id: "c06",
+                name: "RheinMetall Bau & Engineering AG",
+                owner: "Lukas Lindner",
+                country: "Germany",
+                region: "Europe",
+                license: "LIC-QCR-449201",
+                project: "Frankfurt Clean-Energy Campus",
+                worthMillionsUSD: 515,
+                votePriceUSD: 280,
+                votes: 1642300,
+                ownerImage: OWNER_PORTRAITS.european,
+                summary: "Licensed German construction firm focused on industrial buildings, energy-efficient facilities, and civil works."
+            },
+            {
+                id: "c07",
+                name: "Anatolia Structural Works Co.",
+                owner: "Emre Demirci",
+                country: "Turkey",
+                region: "Europe",
+                license: "LIC-QCR-915602",
+                project: "Bosphorus Green Residential Skyline",
+                worthMillionsUSD: 475,
+                votePriceUSD: 250,
+                votes: 1441880,
+                ownerImage: OWNER_PORTRAITS.european,
+                summary: "Verified contractor known for high-rise residential towers and earthquake-resistant building systems."
+            },
+            {
+                id: "c08",
+                name: "Atlas Pacific Development Group",
+                owner: "Claire Beaumont",
+                country: "Canada",
+                region: "Americas",
+                license: "LIC-QCR-618330",
+                project: "Vancouver Waterfront Sovereign Housing",
+                worthMillionsUSD: 430,
+                votePriceUSD: 240,
+                votes: 1216905,
+                ownerImage: OWNER_PORTRAITS.femaleExec,
+                summary: "North American building contractor delivering mixed-use complexes and sustainable urban housing."
+            },
+            {
+                id: "c09",
+                name: "Gulf Pearl Contracting & Civil",
+                owner: "Rashid Al-Kuwari",
+                country: "Qatar",
+                region: "Middle East",
+                license: "LIC-QCR-820411",
+                project: "West Bay Diplomatic Plaza",
+                worthMillionsUSD: 395,
+                votePriceUSD: 220,
+                votes: 1084120,
+                ownerImage: OWNER_PORTRAITS.middleEast,
+                summary: "Doha-licensed contractor delivering commercial plazas, civic offices, and structural foundations."
+            },
+            {
+                id: "c10",
+                name: "Sakura Sky & Foundation Corp.",
+                owner: "Kenji Takahashi",
+                country: "Japan",
+                region: "Asia",
+                license: "LIC-QCR-530912",
+                project: "Osaka Bay Smart Logistics & Towers",
+                worthMillionsUSD: 360,
+                votePriceUSD: 200,
+                votes: 964500,
+                ownerImage: OWNER_PORTRAITS.asian,
+                summary: "Precision Japanese construction group experienced in deep foundations and commercial developments."
+            },
+            {
+                id: "c11",
+                name: "Helvetia Alpine Builders SA",
+                owner: "Elena Hofstetter",
+                country: "Switzerland",
+                region: "Europe",
+                license: "LIC-QCR-471829",
+                project: "Zurich Tech & Research Atrium",
+                worthMillionsUSD: 325,
+                votePriceUSD: 190,
+                votes: 842100,
+                ownerImage: OWNER_PORTRAITS.femaleExec,
+                summary: "Swiss engineering and construction firm specializing in commercial research hubs and structural builds."
+            },
+            {
+                id: "c12",
+                name: "Liberty Keystone Builders LLC",
+                owner: "Marcus Vance",
+                country: "United States",
+                region: "Americas",
+                license: "LIC-QCR-702914",
+                project: "Chicago Riverfront Civic Towers",
+                worthMillionsUSD: 295,
+                votePriceUSD: 180,
+                votes: 719800,
+                ownerImage: OWNER_PORTRAITS.european,
+                summary: "US commercial contractor executing high-rise office buildings, retail podiums, and civil structures."
+            },
+            {
+                id: "c13",
+                name: "Emirates Horizon Builders LLC",
+                owner: "Khalid Al-Nuaimi",
+                country: "United Arab Emirates",
+                region: "Middle East",
+                license: "LIC-QCR-845190",
+                project: "Dubai Creek Hospitality & Retail Hub",
+                worthMillionsUSD: 265,
+                votePriceUSD: 170,
+                votes: 612450,
+                ownerImage: OWNER_PORTRAITS.middleEast,
+                summary: "Gulf-based builder specializing in hospitality towers, retail complexes, and structural finishes."
+            },
+            {
+                id: "c14",
+                name: "Deccan Metro Structures Ltd.",
+                owner: "Arjun Kulkarni",
+                country: "India",
+                region: "Asia",
+                license: "LIC-QCR-589023",
+                project: "Bengaluru Enterprise Tech Towers",
+                worthMillionsUSD: 235,
+                votePriceUSD: 160,
+                votes: 528900,
+                ownerImage: OWNER_PORTRAITS.asian,
+                summary: "Verified construction enterprise delivering large corporate campuses, commercial towers, and civil works."
+            },
+            {
+                id: "c15",
+                name: "Iberia Coast & Urban Works SL",
+                owner: "Sofia Navarro",
+                country: "Spain",
+                region: "Europe",
+                license: "LIC-QCR-492017",
+                project: "Madrid South Commercial & Residential Hub",
+                worthMillionsUSD: 205,
+                votePriceUSD: 150,
+                votes: 418200,
+                ownerImage: OWNER_PORTRAITS.femaleExec,
+                summary: "Licensed European building contractor focused on mixed-use commercial blocks and residential projects."
+            }
+        ];
+
+        const STORAGE_COMPANIES_KEY = "qc_15_companies_votes_v2";
+        const STORAGE_LAST_TICK_KEY = "qc_15_companies_last_tick_v2";
+        const STORAGE_CURRENCY_KEY = "qc_selected_currency_v1";
+
+        function loadAndSyncPersistentState() {
+            const now = Date.now();
+            let storedCompanies = null;
+            try {
+                storedCompanies = JSON.parse(localStorage.getItem(STORAGE_COMPANIES_KEY));
+            } catch (e) {
+                storedCompanies = null;
+            }
+
+            let list = Array.isArray(storedCompanies) && storedCompanies.length === 15
+                ? storedCompanies
+                : initialCompanies.map(item => ({ ...item }));
+
+            const savedLastTick = Number(localStorage.getItem(STORAGE_LAST_TICK_KEY));
+
+            if (!savedLastTick || Number.isNaN(savedLastTick)) {
+                localStorage.setItem(STORAGE_LAST_TICK_KEY, String(now));
+                localStorage.setItem(STORAGE_COMPANIES_KEY, JSON.stringify(list));
+                return { list, lastTick: now };
+            }
+
+            const elapsedMs = Math.max(0, now - savedLastTick);
+            const missedTicks = Math.floor(elapsedMs / INTERVAL_MS);
+
+            if (missedTicks > 0) {
+                const addPerCompany = missedTicks * VOTES_PER_TICK;
+                list = list.map(c => ({ ...c, votes: c.votes + addPerCompany }));
+                const updatedLastTick = savedLastTick + missedTicks * INTERVAL_MS;
+                localStorage.setItem(STORAGE_COMPANIES_KEY, JSON.stringify(list));
+                localStorage.setItem(STORAGE_LAST_TICK_KEY, String(updatedLastTick));
+                return { list, lastTick: updatedLastTick };
+            }
+
+            localStorage.setItem(STORAGE_COMPANIES_KEY, JSON.stringify(list));
+            return { list, lastTick: savedLastTick };
+        }
+
+        let { list: companies, lastTick } = loadAndSyncPersistentState();
+        let selectedCurrency = localStorage.getItem(STORAGE_CURRENCY_KEY) || "USD";
+        let selectedRegion = "all";
+        let searchTerm = "";
+
+        const currencySelect = document.getElementById("currencySelect");
+        currencySelect.value = CURRENCY_CONFIG[selectedCurrency] ? selectedCurrency : "USD";
+
+        currencySelect.addEventListener("change", (e) => {
+            selectedCurrency = e.target.value;
+            localStorage.setItem(STORAGE_CURRENCY_KEY, selectedCurrency);
+            renderGrid();
+        });
+
+        // Trigger Google Translate language change when user selects a country/language
+        document.getElementById("countryLangSelect").addEventListener("change", (e) => {
+            const langCode = e.target.value;
+            const gtCombo = document.querySelector("select.goog-te-combo");
+            if (gtCombo) {
+                gtCombo.value = langCode;
+                gtCombo.dispatchEvent(new Event("change"));
+            }
+        });
+
+        function formatWorthInCurrency(worthMillionsUSD) {
+            const cfg = CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.USD;
+            const convertedMillions = worthMillionsUSD * cfg.rate;
+            const formatted = convertedMillions >= 1000
+                ? (convertedMillions / 1000).toFixed(2) + "B"
+                : Math.round(convertedMillions).toLocaleString() + "M";
+            return `${cfg.symbol}${formatted} (${cfg.label})`;
+        }
+
+        function formatVotePriceInCurrency(votePriceUSD) {
+            const cfg = CURRENCY_CONFIG[selectedCurrency] || CURRENCY_CONFIG.USD;
+            const converted = votePriceUSD * cfg.rate;
+            const decimals = selectedCurrency === "KUWAIT" ? 2 : 0;
+            const numText = decimals > 0
+                ? converted.toFixed(decimals)
+                : Math.round(converted).toLocaleString();
+            return `${cfg.symbol}${numText}`;
+        }
+
+        const grid = document.getElementById("companiesGrid");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const searchBox = document.getElementById("searchBox");
+        const totalVotesDisplay = document.getElementById("totalVotesDisplay");
+        const companyCountDisplay = document.getElementById("companyCount");
+        const nextTickLabel = document.getElementById("nextTickLabel");
+
+        function updateTotals() {
+            const totalVotes = companies.reduce((sum, item) => sum + item.votes, 0);
+            companyCountDisplay.textContent = companies.length;
+            totalVotesDisplay.textContent = totalVotes.toLocaleString();
+        }
+
+        function updateCountdownLabel() {
+            const secondsLeft = Math.max(
+                1,
+                Math.ceil((INTERVAL_MS - ((Date.now() - lastTick) % INTERVAL_MS)) / 1000)
+            );
+            nextTickLabel.textContent = `Next +2/company tick in ${secondsLeft}s`;
+        }
+
+        function applyThirtySecondTick() {
+            const now = Date.now();
+            const elapsed = now - lastTick;
+            const ticksDue = Math.floor(elapsed / INTERVAL_MS);
+
+            if (ticksDue > 0) {
+                const increment = ticksDue * VOTES_PER_TICK;
+                companies = companies.map(c => ({ ...c, votes: c.votes + increment }));
+                lastTick = lastTick + ticksDue * INTERVAL_MS;
+
+                localStorage.setItem(STORAGE_COMPANIES_KEY, JSON.stringify(companies));
+                localStorage.setItem(STORAGE_LAST_TICK_KEY, String(lastTick));
+
+                updateTotals();
+                renderGrid();
+            }
+            updateCountdownLabel();
+        }
+
+        function buildWhatsAppUrl(company, formattedWorth, formattedVotePrice) {
+            const message =
+                `Hello QATAR CONSTRUCTION Verified Voting Desk,\n\n` +
+                `I want to complete my official vote for:\n` +
+                `• Company: ${company.name}\n` +
+                `• Owner: ${company.owner}\n` +
+                `• License ID: ${company.license}\n` +
+                `• Total Worth: ${formattedWorth}\n` +
+                `• Vote Price: ${formattedVotePrice} (${selectedCurrency}) — Refundable within 7 days\n` +
+                `• Voter Email: ${activeVoter}`;
+
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        function renderGrid() {
+            const totalVotes = companies.reduce((sum, item) => sum + item.votes, 0);
+            const rankedOrder = [...companies].sort((a, b) => b.votes - a.votes).map(c => c.id);
+
+            const visibleCompanies = companies
+                .filter(c => {
+                    const regionMatch = selectedRegion === "all" || c.region === selectedRegion;
+                    const q = searchTerm.toLowerCase();
+                    const textMatch =
+                        c.name.toLowerCase().includes(q) ||
+                        c.owner.toLowerCase().includes(q) ||
+                        c.country.toLowerCase().includes(q) ||
+                        c.license.toLowerCase().includes(q) ||
+                        c.project.toLowerCase().includes(q);
+                    return regionMatch && textMatch;
+                })
+                .sort((a, b) => b.votes - a.votes);
+
+            grid.innerHTML = visibleCompanies.map(company => {
+                const rank = rankedOrder.indexOf(company.id) + 1;
+                const share = totalVotes > 0 ? ((company.votes / totalVotes) * 100).toFixed(1) : "0.0";
+                const isTopLeader = rank === 1;
+                const formattedWorth = formatWorthInCurrency(company.worthMillionsUSD);
+                const formattedVotePrice = formatVotePriceInCurrency(company.votePriceUSD);
+                const whatsappLink = buildWhatsAppUrl(company, formattedWorth, formattedVotePrice);
+
+                return `
+                    <article class="company-card ${isTopLeader ? "top-leader" : ""}">
+                        <div class="owner-banner">
+                            <img src="${company.ownerImage}" alt="Owner ${company.owner} of ${company.name}" loading="lazy">
+                            <span class="rank-pill">#${rank}</span>
+                            <span class="country-pill">${company.country}</span>
+                        </div>
+                        <div class="owner-tag-bar">
+                            <span>Owner: <strong>${company.owner}</strong></span>
+                            <span>+2 votes / 30s</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="badges">
+                                <span class="badge-verified">✓ Verified</span>
+                                <span class="badge-license">${company.license}</span>
+                            </div>
+                            <h3 class="company-name">${company.name}</h3>
+                            <div class="project-name">${company.project}</div>
+                            <p class="company-summary">${company.summary}</p>
+
+                            <div class="financial-strip">
+                                <div class="fin-col">
+                                    <span>Total Worth</span>
+                                    <strong>${formattedWorth}</strong>
+                                </div>
+                                <div class="fin-col">
+                                    <span>Vote Price (7-Day Refund)</span>
+                                    <strong>${formattedVotePrice} / Vote</strong>
+                                </div>
+                            </div>
+
+                            <div class="vote-box">
+                                <div class="vote-row">
+                                    <strong>${company.votes.toLocaleString()} Votes</strong>
+                                    <span>${share}%</span>
+                                </div>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: ${Math.min(Number(share) * 2.5, 100)}%"></div>
+                                </div>
+                            </div>
+
+                            <a href="${whatsappLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-vote">
+                                Vote Now (${formattedVotePrice}) — Verified WhatsApp
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                selectedRegion = btn.getAttribute("data-region");
+                renderGrid();
+            });
+        });
+
+        searchBox.addEventListener("input", (e) => {
+            searchTerm = e.target.value.trim();
+            renderGrid();
+        });
+
+        updateTotals();
+        renderGrid();
+        updateCountdownLabel();
+
+        setInterval(applyThirtySecondTick, 1000);
+    </script>
+</body>
+</html>
