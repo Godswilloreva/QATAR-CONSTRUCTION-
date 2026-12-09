@@ -136,7 +136,7 @@
         }
 
         #google_translate_element {
-            display: none;
+            visibility: visible;
         }
 
         .voter-badge {
@@ -229,7 +229,7 @@
 
         /* Container */
         .container {
-            max-width: 1360px;
+            max-width: 1300px;
             margin: 2rem auto 4rem;
             padding: 0 2rem;
         }
@@ -358,7 +358,7 @@
         }
 
         .owner-banner {
-            height: 220px;
+            height: 500px;
             position: relative;
             overflow: hidden;
             background: #1E242B;
@@ -584,7 +584,6 @@
             </a>
 
             <div class="nav-right">
-                <!-- Country & Language Selector (Full Country Languages + Google Translate Engine) -->
                 <div class="selector-box">
                     <label for="countryLangSelect">🌍 Country / Language:</label>
                     <select id="countryLangSelect" aria-label="Select country or language">
@@ -640,7 +639,6 @@
                     </select>
                 </div>
 
-                <!-- 10 Requested Currencies Selector -->
                 <div class="selector-box">
                     <label for="currencySelect">💱 Currency:</label>
                     <select id="currencySelect" aria-label="Select currency">
@@ -659,7 +657,7 @@
 
                 <div id="google_translate_element"></div>
 
-                <span class="voter-badge" id="voterDisplay">Voter: brianhongsi@gmail.com</span>
+                <span class="voter-badge" id="voterDisplay">Logged in Successfully</span>
                 <button class="btn-signout" id="signOutBtn">Sign Out</button>
             </div>
         </div>
@@ -668,9 +666,9 @@
     <section class="page-banner">
         <div class="banner-inner">
             <div>
-                <h2>15 Verified Building Contractors & Owners</h2>
+                <h2>Verified Building Contractors & Owners</h2>
                 <p>
-                    Each verified company below shows its owner, license ID, total project valuation in millions of dollars, and live vote count. Votes automatically add +2 per company every 30 seconds and stay saved in your browser.
+            verified company below shows its owner, license ID, total project valuation in millions, and live vote count.
                 </p>
             </div>
 
@@ -683,7 +681,7 @@
                 <div class="summary-box">
                     <strong id="totalVotesDisplay">0</strong>
                     <span>Total Votes Recorded</span>
-                    <small id="nextTickLabel">Next +2/company tick in 30s</small>
+                    <small id="nextTickLabel"></small>
                 </div>
             </div>
         </div>
@@ -693,7 +691,7 @@
         <div class="voting-instruction-card">
             <h3>📋 Official Voting Fee & 7-Day Full Refund Policy</h3>
             <p style="font-size: 0.92rem; color: #334155;">
-                Each vote carries a transparent verification fee shown in your selected currency on each company card and is completed via our Verified WhatsApp Desk.
+                Each vote carries a transparent verification fee shown in your selected currency on each company card.
             </p>
             <div class="instruction-grid">
                 <div class="inst-item">
@@ -713,7 +711,7 @@
 
         <div class="toolbar">
             <div class="filter-btns">
-                <button class="filter-btn active" data-region="all">All 15 Companies</button>
+                <button class="filter-btn active" data-region="all">All Listed Companies</button>
                 <button class="filter-btn" data-region="Asia">Asia</button>
                 <button class="filter-btn" data-region="Middle East">Middle East</button>
                 <button class="filter-btn" data-region="Europe">Europe</button>
@@ -739,21 +737,20 @@
 
     <script>
         const WHATSAPP_NUMBER = "447548691408";
-        const INTERVAL_MS = 30000; // 30 seconds
-        const VOTES_PER_TICK = 2;  // +2 votes per company every 30 seconds
+        const INTERVAL_MS = 30000;
+        const VOTES_PER_TICK = 2;  
 
-        // Exchange rates relative to 1 USD (EUR rate synced to 0.9195 per USD)
         const CURRENCY_CONFIG = {
-            USD:    { label: "USD", symbol: "$",    rate: 1.0 },
-            EUR:    { label: "EUR", symbol: "€",    rate: 0.9195 },
+            USD:    { label: "USD", symbol: "$",      rate: 1.0 },
+            EUR:    { label: "EUR", symbol: "€",      rate: 0.9195 },
             KUWAIT: { label: "KUWAIT (KWD)", symbol: "KWD ", rate: 0.307 },
-            QAR:    { label: "QAR", symbol: "QR ",  rate: 3.64 },
-            BRL:    { label: "BRL", symbol: "R$",   rate: 5.45 },
+            QAR:    { label: "QAR", symbol: "QR ",    rate: 3.64 },
+            BRL:    { label: "BRL", symbol: "R$",     rate: 5.45 },
             ECU:    { label: "ECU (USD)", symbol: "$", rate: 1.0 },
-            COP:    { label: "COP", symbol: "COL$", rate: 4180 },
-            MXN:    { label: "MXN", symbol: "MX$",  rate: 18.4 },
+            COP:    { label: "COP", symbol: "COL$",   rate: 4180 },
+            MXN:    { label: "MXN", symbol: "MX$",    rate: 18.4 },
             PER:    { label: "PER (PEN)", symbol: "S/", rate: 3.75 },
-            GBP:    { label: "GBP", symbol: "£",    rate: 0.79 }
+            GBP:    { label: "GBP", symbol: "£",      rate: 0.79 }
         };
 
         const activeVoter = sessionStorage.getItem("qc_authenticated_user") || "brianhongsi@gmail.com";
@@ -764,14 +761,7 @@
             window.location.href = "login.html";
         });
 
-        const OWNER_PORTRAITS = {
-            asian: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQYngc_Ql36Gx7GE4FBWNl8KXgzEAx1sAczMD-Ti9xcNm7zJFfR9yhEz-_s4KWp5StAiiL7J0Z-OSrKKdA",
-            middleEast: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcS1gvsWNNVfLH3iiUS4uYjYaUam9zqLfGZGtkFtbwRPyxzJRA6jFZRala24XpEOipEQ8pFp-lQ2Vq9MlOI",
-            european: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTC8iFPPsx3dgqkaSNvZ90osji6Cn8lLr0T-kBNuOlSh6X6JPnebNsgWVu29BqlAjWIvyBoP5LG-hlKERA",
-            femaleExec: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRFeHarutzF2MoIX223LRSuMNds-x_nkQEs8OBHRRXOrr7MSeWSGhI0wbcUrF1IA1V79Zg9mrL8VVmBRIQ"
-        };
-
-        // Base values stored in USD millions and USD vote price
+        // 15 Verified Companies mapped directly to image1.jpg through image15.jpg
         const initialCompanies = [
             {
                 id: "c01",
@@ -784,7 +774,7 @@
                 worthMillionsUSD: 980,
                 votePriceUSD: 500,
                 votes: 4250890,
-                ownerImage: OWNER_PORTRAITS.asian,
+                ownerImage: "image1.jpg",
                 summary: "Leading international building corporation with the highest vote total and largest multi-million-dollar project worth."
             },
             {
@@ -798,7 +788,7 @@
                 worthMillionsUSD: 740,
                 votePriceUSD: 400,
                 votes: 2842910,
-                ownerImage: OWNER_PORTRAITS.middleEast,
+                ownerImage: "image2.jpg",
                 summary: "Doha-verified structural builder specializing in high-rise commercial towers and heavy steel framing."
             },
             {
@@ -812,7 +802,7 @@
                 worthMillionsUSD: 690,
                 votePriceUSD: 350,
                 votes: 2515400,
-                ownerImage: OWNER_PORTRAITS.middleEast,
+                ownerImage: "image3.jpg",
                 summary: "Verified mega-project contractor experienced in transit terminals, structural concrete, and public hubs."
             },
             {
@@ -826,7 +816,7 @@
                 worthMillionsUSD: 610,
                 votePriceUSD: 320,
                 votes: 2120050,
-                ownerImage: OWNER_PORTRAITS.european,
+                ownerImage: "image4.jpg",
                 summary: "Licensed UK building contractor delivering commercial campuses, housing blocks, and urban developments."
             },
             {
@@ -840,7 +830,7 @@
                 worthMillionsUSD: 560,
                 votePriceUSD: 300,
                 votes: 1885400,
-                ownerImage: OWNER_PORTRAITS.asian,
+                ownerImage: "image5.jpg",
                 summary: "Verified contractor specializing in high-rise towers, convention centers, and modern structural builds."
             },
             {
@@ -854,7 +844,7 @@
                 worthMillionsUSD: 515,
                 votePriceUSD: 280,
                 votes: 1642300,
-                ownerImage: OWNER_PORTRAITS.european,
+                ownerImage: "image6.jpg",
                 summary: "Licensed German construction firm focused on industrial buildings, energy-efficient facilities, and civil works."
             },
             {
@@ -868,7 +858,7 @@
                 worthMillionsUSD: 475,
                 votePriceUSD: 250,
                 votes: 1441880,
-                ownerImage: OWNER_PORTRAITS.european,
+                ownerImage: "image7.jpg",
                 summary: "Verified contractor known for high-rise residential towers and earthquake-resistant building systems."
             },
             {
@@ -882,7 +872,7 @@
                 worthMillionsUSD: 430,
                 votePriceUSD: 240,
                 votes: 1216905,
-                ownerImage: OWNER_PORTRAITS.femaleExec,
+                ownerImage: "image8.jpg",
                 summary: "North American building contractor delivering mixed-use complexes and sustainable urban housing."
             },
             {
@@ -896,22 +886,22 @@
                 worthMillionsUSD: 395,
                 votePriceUSD: 220,
                 votes: 1084120,
-                ownerImage: OWNER_PORTRAITS.middleEast,
+                ownerImage: "image9.jpg",
                 summary: "Doha-licensed contractor delivering commercial plazas, civic offices, and structural foundations."
             },
             {
-                id: "c10",
-                name: "Sakura Sky & Foundation Corp.",
-                owner: "Kenji Takahashi",
-                country: "Japan",
-                region: "Asia",
-                license: "LIC-QCR-530912",
-                project: "Osaka Bay Smart Logistics & Towers",
-                worthMillionsUSD: 360,
-                votePriceUSD: 200,
-                votes: 964500,
-                ownerImage: OWNER_PORTRAITS.asian,
-                summary: "Precision Japanese construction group experienced in deep foundations and commercial developments."
+                id: "c02",
+                name: "Al-Binaa Global Engineering Ltd.",
+                owner: "Tariq Al-Mansoori",
+                country: "Qatar",
+                region: "Middle East",
+                license: "LIC-QCR-884120",
+                project: "Lusail Marina Twin Towers",
+                worthMillionsUSD: 740,
+                votePriceUSD: 400,
+                votes: 2842910,
+                ownerImage: "image10.jpg",
+                summary: "Doha-verified structural builder specializing in high-rise commercial towers and heavy steel framing."
             },
             {
                 id: "c11",
@@ -924,7 +914,7 @@
                 worthMillionsUSD: 325,
                 votePriceUSD: 190,
                 votes: 842100,
-                ownerImage: OWNER_PORTRAITS.femaleExec,
+                ownerImage: "image11.jpg",
                 summary: "Swiss engineering and construction firm specializing in commercial research hubs and structural builds."
             },
             {
@@ -938,7 +928,7 @@
                 worthMillionsUSD: 295,
                 votePriceUSD: 180,
                 votes: 719800,
-                ownerImage: OWNER_PORTRAITS.european,
+                ownerImage: "image12.jpg",
                 summary: "US commercial contractor executing high-rise office buildings, retail podiums, and civil structures."
             },
             {
@@ -952,7 +942,7 @@
                 worthMillionsUSD: 265,
                 votePriceUSD: 170,
                 votes: 612450,
-                ownerImage: OWNER_PORTRAITS.middleEast,
+                ownerImage: "image13.jpg",
                 summary: "Gulf-based builder specializing in hospitality towers, retail complexes, and structural finishes."
             },
             {
@@ -966,7 +956,7 @@
                 worthMillionsUSD: 235,
                 votePriceUSD: 160,
                 votes: 528900,
-                ownerImage: OWNER_PORTRAITS.asian,
+                ownerImage: "image14.jpg",
                 summary: "Verified construction enterprise delivering large corporate campuses, commercial towers, and civil works."
             },
             {
@@ -980,13 +970,13 @@
                 worthMillionsUSD: 205,
                 votePriceUSD: 150,
                 votes: 418200,
-                ownerImage: OWNER_PORTRAITS.femaleExec,
+                ownerImage: "image15.jpg",
                 summary: "Licensed European building contractor focused on mixed-use commercial blocks and residential projects."
             }
         ];
 
-        const STORAGE_COMPANIES_KEY = "qc_15_companies_votes_v2";
-        const STORAGE_LAST_TICK_KEY = "qc_15_companies_last_tick_v2";
+        const STORAGE_COMPANIES_KEY = "qc_15_companies_votes_v3";
+        const STORAGE_LAST_TICK_KEY = "qc_15_companies_last_tick_v3";
         const STORAGE_CURRENCY_KEY = "qc_selected_currency_v1";
 
         function loadAndSyncPersistentState() {
@@ -999,7 +989,10 @@
             }
 
             let list = Array.isArray(storedCompanies) && storedCompanies.length === 15
-                ? storedCompanies
+                ? storedCompanies.map((item, idx) => ({
+                    ...item,
+                    ownerImage: `image${idx + 1}.jpg`
+                }))
                 : initialCompanies.map(item => ({ ...item }));
 
             const savedLastTick = Number(localStorage.getItem(STORAGE_LAST_TICK_KEY));
@@ -1040,7 +1033,6 @@
             renderGrid();
         });
 
-        // Trigger Google Translate language change when user selects a country/language
         document.getElementById("countryLangSelect").addEventListener("change", (e) => {
             const langCode = e.target.value;
             const gtCombo = document.querySelector("select.goog-te-combo");
@@ -1152,13 +1144,13 @@
                 return `
                     <article class="company-card ${isTopLeader ? "top-leader" : ""}">
                         <div class="owner-banner">
-                            <img src="${company.ownerImage}" alt="Owner ${company.owner} of ${company.name}" loading="lazy">
+                            <img src="${company.ownerImage}" alt="Owner ${company.owner} of ${company.name}">
                             <span class="rank-pill">#${rank}</span>
                             <span class="country-pill">${company.country}</span>
                         </div>
                         <div class="owner-tag-bar">
                             <span>Owner: <strong>${company.owner}</strong></span>
-                            <span>+2 votes / 30s</span>
+                            <span></span>
                         </div>
                         <div class="card-body">
                             <div class="badges">
